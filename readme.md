@@ -6,6 +6,6 @@ VALORANT RANDOM PICK WEB
 다양한 미션, 요원, 무기 추천
 자신이 뽑은 미션, 요원, 무기 기록가능
 3. 개발환경
-THML
-CSS
+THML,
+CSS,
 JavaScript

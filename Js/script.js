@@ -166,3 +166,35 @@ function displayHistory(){
         historyList.appendChild(historyItem);
     });
 }
+
+//카드에 마우스가 올라갔을때 이벤트리스너 적용
+const cards = document.querySelectorAll(".pick-card");
+
+cards.forEach(function(card) {
+
+    card.addEventListener("mouseover", function(){
+        card.style.transform = "translateY(-8px)";
+        card.style.borderColor = "#ff4655";
+        card.style.transition = "0.3s";
+    });
+
+    card.addEventListener("mouseout", function(){
+        card.style.transform = "translateY(0)";
+        card.style.borderColor = "";
+    })
+});
+//버튼에 마우스가 올라갔을때 이벤트리스너 적용
+const button = document.querySelectorAll("button");
+
+button.forEach(function(button){
+    button.addEventListener("mouseover",function(){
+        button.style.backgroundColor = "#d93645";
+        button.style.transform = "scale(1.05)";
+        button.style.transition = "0.3s";
+    })
+
+    button.addEventListener("mouseout", function(){
+        button.style.backgroundColor = "";
+        button.style.transform = "scale(1)";
+    })
+});
