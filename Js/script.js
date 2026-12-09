@@ -129,6 +129,9 @@ function randomPick() {
         weapon:randomWeapon
     })
 
+    // 기록을 브라우저에 저장 ai 도움 참조 JSON.stringify()는 배열이나 객체를 문자열로 변환하는 기능을 함을 배웠음
+    localStorage.setItem("pickHistory", JSON.stringify(pickHistory));
+
     displayHistory();
 
     // HTML 화면에 결과 출력
@@ -137,6 +140,26 @@ function randomPick() {
     document.getElementById("weapon-result").textContent = randomWeapon;
 
     
+}
+
+//개별적 삭제 기능
+function deleteHistory(index) {
+
+    pickHistory.splice(index, 1);
+
+    localStorage.setItem("pickHistory", JSON.stringify(pickHistory));
+
+    displayHistory();
+}
+
+//전체 삭제 기능
+function clearHistory() {
+
+    pickHistory.length = 0;
+
+    localStorage.setItem("pickHistory", JSON.stringify(pickHistory));
+
+    displayHistory();
 }
 
 // 리셋 버튼 기능
@@ -151,6 +174,10 @@ function displayHistory(){
     const historyList = document.getElementById("history-list");
 
     historyList.innerHTML = "";
+
+    if (pickHistory.innerHTML === 0){
+        historyList.innerHTML = "<p>아직 뽑기 기록이 없습니다.</p>"
+    }
 
     pickHistory.forEach((pick, index) => {
 
@@ -198,3 +225,4 @@ button.forEach(function(button){
         button.style.transform = "scale(1)";
     })
 });
+
