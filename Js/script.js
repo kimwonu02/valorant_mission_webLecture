@@ -191,7 +191,7 @@ function displayHistory(){
             <p>MISSION:${pick.mission}</p>
             <p>AGENT: ${pick.agent}</p>
             <p>WEAPON: ${pick.weapon}</p>
-            <button onclick="deleteHistory(${index})">삭제</button>
+            <button class="delete-button" onclick="deleteHistory(${index})">삭제</button>
         `;
 
         historyList.appendChild(historyItem);
@@ -215,7 +215,7 @@ cards.forEach(function(card) {
     })
 });
 //버튼에 마우스가 올라갔을때 이벤트리스너 적용
-const button = document.querySelectorAll("button");
+const button = document.querySelectorAll("button:not(.delete-button)");
 
 button.forEach(function(button){
     button.addEventListener("mouseover",function(){
