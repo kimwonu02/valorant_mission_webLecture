@@ -175,19 +175,23 @@ function displayHistory(){
 
     historyList.innerHTML = "";
 
-    if (pickHistory.innerHTML === 0){
-        historyList.innerHTML = "<p>아직 뽑기 기록이 없습니다.</p>"
+    if (pickHistory.length === 0){
+        historyList.innerHTML = "<p>아직 뽑기 기록이 없습니다.</p>";
+        return;
     }
 
-    pickHistory.forEach((pick, index) => {
+    pickHistory.forEach(function(pick, index){
 
         const historyItem = document.createElement("div");
+
+        historyItem.classList.add("history-item");
 
         historyItem.innerHTML = `
             <h3>PICK #${pickHistory.length - index}</h3>
             <p>MISSION:${pick.mission}</p>
             <p>AGENT: ${pick.agent}</p>
             <p>WEAPON: ${pick.weapon}</p>
+            <button onclick="deleteHistory(${index})">삭제</button>
         `;
 
         historyList.appendChild(historyItem);
