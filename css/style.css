@@ -221,6 +221,12 @@ button {
     margin-bottom: 15px;
 }
 
+.history-header button,
+.delete-button {
+    margin: 0;
+    width: auto;
+}
+
 /* 전체 삭제 버튼 */
 .history-header button {
     background-color: transparent;

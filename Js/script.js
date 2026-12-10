@@ -167,6 +167,7 @@ function resetPick(){
     document.getElementById("mission-result").textContent = "랜덤 미션";
     document.getElementById("agent-result").textContent = "랜덤 요원";
     document.getElementById("weapon-result").textContent = "랜덤 총기";
+    document.getElementById("mission-title").textContent = "MISSION";
 }
 
 function displayHistory(){
